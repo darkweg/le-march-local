@@ -2,7 +2,8 @@ import { Link, useLocation } from "@tanstack/react-router";
 import { Utensils } from "lucide-react";
 
 const links = [
-  { to: "/", label: "Boutique" },
+  { to: "/", label: "AfroBoutique" },
+  { to: "/le-bercail", label: "Boutique" },
   { to: "/maker", label: "Maker Hub" },
   { to: "/livreur", label: "Livreur" },
   { to: "/admin", label: "Super-Admin" },
