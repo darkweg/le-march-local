@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as MakerRouteImport } from './routes/maker'
 import { Route as LivreurRouteImport } from './routes/livreur'
+import { Route as LeBercailRouteImport } from './routes/le-bercail'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as IndexRouteImport } from './routes/index'
 
@@ -22,6 +23,11 @@ const MakerRoute = MakerRouteImport.update({
 const LivreurRoute = LivreurRouteImport.update({
   id: '/livreur',
   path: '/livreur',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LeBercailRoute = LeBercailRouteImport.update({
+  id: '/le-bercail',
+  path: '/le-bercail',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminRoute = AdminRouteImport.update({
@@ -38,12 +44,14 @@ const IndexRoute = IndexRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
+  '/le-bercail': typeof LeBercailRoute
   '/livreur': typeof LivreurRoute
   '/maker': typeof MakerRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
+  '/le-bercail': typeof LeBercailRoute
   '/livreur': typeof LivreurRoute
   '/maker': typeof MakerRoute
 }
@@ -51,20 +59,22 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
+  '/le-bercail': typeof LeBercailRoute
   '/livreur': typeof LivreurRoute
   '/maker': typeof MakerRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/admin' | '/livreur' | '/maker'
+  fullPaths: '/' | '/admin' | '/le-bercail' | '/livreur' | '/maker'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/admin' | '/livreur' | '/maker'
-  id: '__root__' | '/' | '/admin' | '/livreur' | '/maker'
+  to: '/' | '/admin' | '/le-bercail' | '/livreur' | '/maker'
+  id: '__root__' | '/' | '/admin' | '/le-bercail' | '/livreur' | '/maker'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AdminRoute: typeof AdminRoute
+  LeBercailRoute: typeof LeBercailRoute
   LivreurRoute: typeof LivreurRoute
   MakerRoute: typeof MakerRoute
 }
@@ -83,6 +93,13 @@ declare module '@tanstack/react-router' {
       path: '/livreur'
       fullPath: '/livreur'
       preLoaderRoute: typeof LivreurRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/le-bercail': {
+      id: '/le-bercail'
+      path: '/le-bercail'
+      fullPath: '/le-bercail'
+      preLoaderRoute: typeof LeBercailRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin': {
@@ -105,9 +122,20 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdminRoute: AdminRoute,
+  LeBercailRoute: LeBercailRoute,
   LivreurRoute: LivreurRoute,
   MakerRoute: MakerRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}
