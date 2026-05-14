@@ -14,7 +14,7 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 backdrop-blur-md bg-background/80 border-b border-border">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 h-16 flex items-center justify-between">
-        <Link to="/" className="flex items-center gap-2">
+        <Link to="/le-bercail" className="flex items-center gap-2">
           <span className="size-9 rounded-full bg-primary text-primary-foreground grid place-items-center">
             <Utensils className="size-4" />
           </span>
@@ -40,7 +40,7 @@ export function SiteHeader() {
           })}
         </nav>
         <Link
-          to="/"
+          to="/le-bercail"
           className="md:hidden text-xs px-3 py-1.5 rounded-full bg-accent text-accent-foreground"
         >
           Commander
