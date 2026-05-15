@@ -23,19 +23,71 @@ import { Route as AdminRouteImport } from './routes/admin'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as MenuTableIdRouteImport } from './routes/menu.$tableId'
 
-const TablesRoute = TablesRouteImport.update({ id: '/tables', path: '/tables', getParentRoute: () => rootRouteImport } as any)
-const StaffRoute = StaffRouteImport.update({ id: '/staff', path: '/staff', getParentRoute: () => rootRouteImport } as any)
-const ServeurRoute = ServeurRouteImport.update({ id: '/serveur', path: '/serveur', getParentRoute: () => rootRouteImport } as any)
-const OnboardingRoute = OnboardingRouteImport.update({ id: '/onboarding', path: '/onboarding', getParentRoute: () => rootRouteImport } as any)
-const MargesRoute = MargesRouteImport.update({ id: '/marges', path: '/marges', getParentRoute: () => rootRouteImport } as any)
-const MakerRoute = MakerRouteImport.update({ id: '/maker', path: '/maker', getParentRoute: () => rootRouteImport } as any)
-const LivreurRoute = LivreurRouteImport.update({ id: '/livreur', path: '/livreur', getParentRoute: () => rootRouteImport } as any)
-const LeBercailRoute = LeBercailRouteImport.update({ id: '/le-bercail', path: '/le-bercail', getParentRoute: () => rootRouteImport } as any)
-const DashboardSoloRoute = DashboardSoloRouteImport.update({ id: '/dashboard-solo', path: '/dashboard-solo', getParentRoute: () => rootRouteImport } as any)
-const CuisineRoute = CuisineRouteImport.update({ id: '/cuisine', path: '/cuisine', getParentRoute: () => rootRouteImport } as any)
-const AdminRoute = AdminRouteImport.update({ id: '/admin', path: '/admin', getParentRoute: () => rootRouteImport } as any)
-const IndexRoute = IndexRouteImport.update({ id: '/', path: '/', getParentRoute: () => rootRouteImport } as any)
-const MenuTableIdRoute = MenuTableIdRouteImport.update({ id: '/menu/$tableId', path: '/menu/$tableId', getParentRoute: () => rootRouteImport } as any)
+const TablesRoute = TablesRouteImport.update({
+  id: '/tables',
+  path: '/tables',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StaffRoute = StaffRouteImport.update({
+  id: '/staff',
+  path: '/staff',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServeurRoute = ServeurRouteImport.update({
+  id: '/serveur',
+  path: '/serveur',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OnboardingRoute = OnboardingRouteImport.update({
+  id: '/onboarding',
+  path: '/onboarding',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MargesRoute = MargesRouteImport.update({
+  id: '/marges',
+  path: '/marges',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MakerRoute = MakerRouteImport.update({
+  id: '/maker',
+  path: '/maker',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LivreurRoute = LivreurRouteImport.update({
+  id: '/livreur',
+  path: '/livreur',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LeBercailRoute = LeBercailRouteImport.update({
+  id: '/le-bercail',
+  path: '/le-bercail',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardSoloRoute = DashboardSoloRouteImport.update({
+  id: '/dashboard-solo',
+  path: '/dashboard-solo',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CuisineRoute = CuisineRouteImport.update({
+  id: '/cuisine',
+  path: '/cuisine',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MenuTableIdRoute = MenuTableIdRouteImport.update({
+  id: '/menu/$tableId',
+  path: '/menu/$tableId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -52,7 +104,21 @@ export interface FileRoutesByFullPath {
   '/tables': typeof TablesRoute
   '/menu/$tableId': typeof MenuTableIdRoute
 }
-export interface FileRoutesByTo extends FileRoutesByFullPath {}
+export interface FileRoutesByTo {
+  '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
+  '/cuisine': typeof CuisineRoute
+  '/dashboard-solo': typeof DashboardSoloRoute
+  '/le-bercail': typeof LeBercailRoute
+  '/livreur': typeof LivreurRoute
+  '/maker': typeof MakerRoute
+  '/marges': typeof MargesRoute
+  '/onboarding': typeof OnboardingRoute
+  '/serveur': typeof ServeurRoute
+  '/staff': typeof StaffRoute
+  '/tables': typeof TablesRoute
+  '/menu/$tableId': typeof MenuTableIdRoute
+}
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
@@ -71,10 +137,50 @@ export interface FileRoutesById {
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/admin' | '/cuisine' | '/dashboard-solo' | '/le-bercail' | '/livreur' | '/maker' | '/marges' | '/onboarding' | '/serveur' | '/staff' | '/tables' | '/menu/$tableId'
+  fullPaths:
+    | '/'
+    | '/admin'
+    | '/cuisine'
+    | '/dashboard-solo'
+    | '/le-bercail'
+    | '/livreur'
+    | '/maker'
+    | '/marges'
+    | '/onboarding'
+    | '/serveur'
+    | '/staff'
+    | '/tables'
+    | '/menu/$tableId'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/admin' | '/cuisine' | '/dashboard-solo' | '/le-bercail' | '/livreur' | '/maker' | '/marges' | '/onboarding' | '/serveur' | '/staff' | '/tables' | '/menu/$tableId'
-  id: '__root__' | '/' | '/admin' | '/cuisine' | '/dashboard-solo' | '/le-bercail' | '/livreur' | '/maker' | '/marges' | '/onboarding' | '/serveur' | '/staff' | '/tables' | '/menu/$tableId'
+  to:
+    | '/'
+    | '/admin'
+    | '/cuisine'
+    | '/dashboard-solo'
+    | '/le-bercail'
+    | '/livreur'
+    | '/maker'
+    | '/marges'
+    | '/onboarding'
+    | '/serveur'
+    | '/staff'
+    | '/tables'
+    | '/menu/$tableId'
+  id:
+    | '__root__'
+    | '/'
+    | '/admin'
+    | '/cuisine'
+    | '/dashboard-solo'
+    | '/le-bercail'
+    | '/livreur'
+    | '/maker'
+    | '/marges'
+    | '/onboarding'
+    | '/serveur'
+    | '/staff'
+    | '/tables'
+    | '/menu/$tableId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -95,36 +201,114 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/tables': { id: '/tables'; path: '/tables'; fullPath: '/tables'; preLoaderRoute: typeof TablesRouteImport; parentRoute: typeof rootRouteImport }
-    '/staff': { id: '/staff'; path: '/staff'; fullPath: '/staff'; preLoaderRoute: typeof StaffRouteImport; parentRoute: typeof rootRouteImport }
-    '/serveur': { id: '/serveur'; path: '/serveur'; fullPath: '/serveur'; preLoaderRoute: typeof ServeurRouteImport; parentRoute: typeof rootRouteImport }
-    '/onboarding': { id: '/onboarding'; path: '/onboarding'; fullPath: '/onboarding'; preLoaderRoute: typeof OnboardingRouteImport; parentRoute: typeof rootRouteImport }
-    '/marges': { id: '/marges'; path: '/marges'; fullPath: '/marges'; preLoaderRoute: typeof MargesRouteImport; parentRoute: typeof rootRouteImport }
-    '/maker': { id: '/maker'; path: '/maker'; fullPath: '/maker'; preLoaderRoute: typeof MakerRouteImport; parentRoute: typeof rootRouteImport }
-    '/livreur': { id: '/livreur'; path: '/livreur'; fullPath: '/livreur'; preLoaderRoute: typeof LivreurRouteImport; parentRoute: typeof rootRouteImport }
-    '/le-bercail': { id: '/le-bercail'; path: '/le-bercail'; fullPath: '/le-bercail'; preLoaderRoute: typeof LeBercailRouteImport; parentRoute: typeof rootRouteImport }
-    '/dashboard-solo': { id: '/dashboard-solo'; path: '/dashboard-solo'; fullPath: '/dashboard-solo'; preLoaderRoute: typeof DashboardSoloRouteImport; parentRoute: typeof rootRouteImport }
-    '/cuisine': { id: '/cuisine'; path: '/cuisine'; fullPath: '/cuisine'; preLoaderRoute: typeof CuisineRouteImport; parentRoute: typeof rootRouteImport }
-    '/admin': { id: '/admin'; path: '/admin'; fullPath: '/admin'; preLoaderRoute: typeof AdminRouteImport; parentRoute: typeof rootRouteImport }
-    '/': { id: '/'; path: '/'; fullPath: '/'; preLoaderRoute: typeof IndexRouteImport; parentRoute: typeof rootRouteImport }
-    '/menu/$tableId': { id: '/menu/$tableId'; path: '/menu/$tableId'; fullPath: '/menu/$tableId'; preLoaderRoute: typeof MenuTableIdRouteImport; parentRoute: typeof rootRouteImport }
+    '/tables': {
+      id: '/tables'
+      path: '/tables'
+      fullPath: '/tables'
+      preLoaderRoute: typeof TablesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/staff': {
+      id: '/staff'
+      path: '/staff'
+      fullPath: '/staff'
+      preLoaderRoute: typeof StaffRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/serveur': {
+      id: '/serveur'
+      path: '/serveur'
+      fullPath: '/serveur'
+      preLoaderRoute: typeof ServeurRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/onboarding': {
+      id: '/onboarding'
+      path: '/onboarding'
+      fullPath: '/onboarding'
+      preLoaderRoute: typeof OnboardingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/marges': {
+      id: '/marges'
+      path: '/marges'
+      fullPath: '/marges'
+      preLoaderRoute: typeof MargesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/maker': {
+      id: '/maker'
+      path: '/maker'
+      fullPath: '/maker'
+      preLoaderRoute: typeof MakerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/livreur': {
+      id: '/livreur'
+      path: '/livreur'
+      fullPath: '/livreur'
+      preLoaderRoute: typeof LivreurRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/le-bercail': {
+      id: '/le-bercail'
+      path: '/le-bercail'
+      fullPath: '/le-bercail'
+      preLoaderRoute: typeof LeBercailRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard-solo': {
+      id: '/dashboard-solo'
+      path: '/dashboard-solo'
+      fullPath: '/dashboard-solo'
+      preLoaderRoute: typeof DashboardSoloRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cuisine': {
+      id: '/cuisine'
+      path: '/cuisine'
+      fullPath: '/cuisine'
+      preLoaderRoute: typeof CuisineRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/menu/$tableId': {
+      id: '/menu/$tableId'
+      path: '/menu/$tableId'
+      fullPath: '/menu/$tableId'
+      preLoaderRoute: typeof MenuTableIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
-  IndexRoute,
-  AdminRoute,
-  CuisineRoute,
-  DashboardSoloRoute,
-  LeBercailRoute,
-  LivreurRoute,
-  MakerRoute,
-  MargesRoute,
-  OnboardingRoute,
-  ServeurRoute,
-  StaffRoute,
-  TablesRoute,
-  MenuTableIdRoute,
+  IndexRoute: IndexRoute,
+  AdminRoute: AdminRoute,
+  CuisineRoute: CuisineRoute,
+  DashboardSoloRoute: DashboardSoloRoute,
+  LeBercailRoute: LeBercailRoute,
+  LivreurRoute: LivreurRoute,
+  MakerRoute: MakerRoute,
+  MargesRoute: MargesRoute,
+  OnboardingRoute: OnboardingRoute,
+  ServeurRoute: ServeurRoute,
+  StaffRoute: StaffRoute,
+  TablesRoute: TablesRoute,
+  MenuTableIdRoute: MenuTableIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
