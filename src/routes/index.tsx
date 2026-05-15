@@ -83,12 +83,12 @@ function Header() {
           </Link>
         </nav>
 
-        <a
-          href="#creer"
+        <Link
+          to="/onboarding"
           className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-primary text-primary-foreground text-sm font-medium hover:opacity-90"
         >
           Créer ma Boutique <ArrowRight className="size-3.5" />
-        </a>
+        </Link>
       </div>
     </header>
   );
