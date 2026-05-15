@@ -1,3 +1,4 @@
+import * as React from "react";
 // Pseudo QR code: deterministic mosaic generated from a seed string.
 export function MockQR({ value, size = 180 }: { value: string; size?: number }) {
   const cells = 21;
@@ -13,7 +14,7 @@ export function MockQR({ value, size = 180 }: { value: string; size?: number }) 
     return ((x ^ (x >>> 16)) >>> 0) / 0xffffffff;
   };
   const cell = size / cells;
-  const rects: JSX.Element[] = [];
+  const rects: React.ReactElement[] = [];
   for (let y = 0; y < cells; y++) {
     for (let x = 0; x < cells; x++) {
       const isFinder =
