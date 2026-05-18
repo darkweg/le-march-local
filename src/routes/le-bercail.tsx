@@ -132,7 +132,7 @@ function Boutique() {
                   <h3 className="font-display text-lg leading-tight">{d.nom}</h3>
                   <p className="text-xs text-muted-foreground line-clamp-2 flex-1">{d.description}</p>
                   <div className="mt-2 flex items-center justify-between">
-                    <span className="font-semibold text-primary">{fmtXAF(d.prix)}</span>
+                    <Price xaf={d.prix} showBase={false} className="font-semibold text-primary" />
                     {qty === 0 ? (
                       <button onClick={() => add(d.id)} className="px-3 py-1.5 rounded-full bg-primary text-primary-foreground text-xs font-medium">
                         Ajouter
@@ -159,7 +159,7 @@ function Boutique() {
             <h2 className="text-2xl font-display text-primary">Finaliser la commande</h2>
             <div className="text-right">
               <div className="text-xs text-muted-foreground">{itemCount} article{itemCount > 1 ? "s" : ""}</div>
-              <div className="font-display text-2xl">{fmtXAF(total)}</div>
+              <Price xaf={total} className="font-display text-2xl" />
             </div>
           </div>
 
@@ -175,7 +175,11 @@ function Boutique() {
             <form
               method="POST"
               action="/api/orders/create"
-              onSubmit={(e) => { e.preventDefault(); alert("Commande envoyée ! (mock)"); }}
+              onSubmit={(e) => {
+                e.preventDefault();
+                setOrderState("delivered");
+                setTimeout(() => setReviewOpen(true), 600);
+              }}
               className="mt-6 grid gap-4"
             >
               <div className="grid sm:grid-cols-2 gap-4">
@@ -196,7 +200,7 @@ function Boutique() {
               </fieldset>
 
               <button type="submit" className="mt-2 w-full py-3 rounded-full bg-accent text-accent-foreground font-semibold inline-flex items-center justify-center gap-2">
-                <Smartphone className="size-4" /> Confirmer · {fmtXAF(total)}
+                <Smartphone className="size-4" /> Confirmer · <Price xaf={total} showBase={false} />
               </button>
               <p className="text-[11px] text-center text-muted-foreground">
                 En confirmant, vous acceptez les CGU. Aucun débit avant validation par <strong>Le Bercail</strong>.
