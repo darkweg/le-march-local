@@ -1,8 +1,9 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/SiteHeader";
 import { dishes, drivers, ingredients, fmtXAF, zonesYaounde } from "@/lib/data";
 import { useState } from "react";
-import { ChefHat, Package, Bike, MapPin, AlertTriangle } from "lucide-react";
+import { ChefHat, Package, Bike, MapPin, AlertTriangle, TrendingUp } from "lucide-react";
+import { EditableProductImage } from "@/components/ImageEditorModal";
 
 export const Route = createFileRoute("/maker")({
   head: () => ({ meta: [{ title: "Maker Hub — Le Bercail" }, { name: "description", content: "Tableau de bord restaurateur." }] }),
@@ -28,8 +29,13 @@ function MakerHub() {
             <div className="text-xs uppercase tracking-widest text-clay">Maker Hub</div>
             <h1 className="text-3xl font-display text-primary">Le Bercail · Bastos</h1>
           </div>
-          <div className="flex items-center gap-2 text-sm bg-card border border-border rounded-full px-4 py-2">
-            <span className="size-2 rounded-full bg-success" /> Cuisine ouverte
+          <div className="flex items-center gap-2">
+            <Link to="/marketing" className="hidden sm:inline-flex items-center gap-1.5 text-xs px-3 py-2 rounded-full bg-mustard/30 text-foreground font-semibold hover:bg-mustard/40">
+              <TrendingUp className="size-3.5" /> Visibilité Boost
+            </Link>
+            <div className="flex items-center gap-2 text-sm bg-card border border-border rounded-full px-4 py-2">
+              <span className="size-2 rounded-full bg-success" /> Cuisine ouverte
+            </div>
           </div>
         </div>
 
@@ -48,45 +54,32 @@ function MakerHub() {
         </div>
 
         {tab === "menu" && (
-          <div className="mt-6 bg-card rounded-2xl border border-border overflow-hidden">
-            <table className="w-full text-sm">
-              <thead className="bg-muted text-left">
-                <tr>
-                  <th className="p-3">Plat</th>
-                  <th className="p-3">Prix (XAF)</th>
-                  <th className="p-3">Stock</th>
-                  <th className="p-3">Disponibilité</th>
-                </tr>
-              </thead>
-              <tbody>
-                {dishes.map((d) => (
-                  <tr key={d.id} className="border-t border-border">
-                    <td className="p-3">
-                      <div className="flex items-center gap-3">
-                        <img src={d.image} alt="" className="size-10 rounded-lg object-cover" />
-                        <div>
-                          <div className="font-medium">{d.nom}</div>
-                          <div className="text-xs text-muted-foreground">{d.categorie}</div>
-                        </div>
-                      </div>
-                    </td>
-                    <td className="p-3">
-                      <input name={`price_${d.id}`} type="number" defaultValue={d.prix} className="w-28 rounded-lg border border-input px-2 py-1 bg-background" />
-                    </td>
-                    <td className="p-3">{d.stock}</td>
-                    <td className="p-3">
-                      <label className="inline-flex items-center gap-2">
-                        <input type="checkbox" defaultChecked={d.disponible} className="accent-primary" />
-                        <span className="text-xs">Visible boutique</span>
-                      </label>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-            <div className="p-3 border-t border-border flex justify-end">
-              <button className="px-4 py-2 rounded-full bg-primary text-primary-foreground text-sm">Enregistrer</button>
-            </div>
+          <div className="mt-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {dishes.map((d) => (
+              <div key={d.id} className="bg-card rounded-2xl border border-border overflow-hidden flex flex-col">
+                <EditableProductImage
+                  src={d.image}
+                  alt={d.nom}
+                  category="camerounaise"
+                  aspect={1}
+                  className="aspect-square w-full"
+                />
+                <div className="p-4 flex flex-col gap-2">
+                  <div className="text-[10px] uppercase tracking-wider text-clay">{d.categorie}</div>
+                  <h3 className="font-display text-base leading-tight">{d.nom}</h3>
+                  <label className="text-xs mt-1">Prix (XAF)
+                    <input name={`price_${d.id}`} type="number" defaultValue={d.prix} className="mt-1 w-full rounded-lg border border-input px-2 py-1.5 bg-background text-sm" />
+                  </label>
+                  <div className="flex items-center justify-between text-xs">
+                    <span className="text-muted-foreground">Stock : <strong className="text-foreground">{d.stock}</strong></span>
+                    <label className="inline-flex items-center gap-1.5">
+                      <input type="checkbox" defaultChecked={d.disponible} className="accent-primary" />
+                      <span>Visible</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+            ))}
           </div>
         )}
 

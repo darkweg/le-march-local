@@ -2,6 +2,7 @@ import { Link, useLocation } from "@tanstack/react-router";
 import { Utensils, Menu as MenuIcon, X } from "lucide-react";
 import { useState } from "react";
 import { useProfile } from "@/lib/profile";
+import { CurrencySwitcher } from "@/components/CurrencySwitcher";
 
 type NavLink = { to: string; label: string };
 
@@ -25,6 +26,7 @@ export function SiteHeader() {
     { to: "/tables", label: "Tables / QR", hide: isLivOnly },
     { to: "/marges", label: "Marges" },
     { to: "/livreur", label: "Livreur" },
+    { to: "/marketing", label: "Boost" },
     { to: "/admin", label: "Admin" },
   ];
   const links = all.filter((l) => !l.hide);
@@ -57,13 +59,16 @@ export function SiteHeader() {
             );
           })}
         </nav>
-        <button
-          onClick={() => setOpen((v) => !v)}
-          className="lg:hidden size-9 grid place-items-center rounded-full border border-border"
-          aria-label="Menu"
-        >
-          {open ? <X className="size-4" /> : <MenuIcon className="size-4" />}
-        </button>
+        <div className="flex items-center gap-2">
+          <div className="hidden sm:block"><CurrencySwitcher /></div>
+          <button
+            onClick={() => setOpen((v) => !v)}
+            className="lg:hidden size-9 grid place-items-center rounded-full border border-border"
+            aria-label="Menu"
+          >
+            {open ? <X className="size-4" /> : <MenuIcon className="size-4" />}
+          </button>
+        </div>
       </div>
       {open && (
         <div className="lg:hidden border-t border-border bg-background">
