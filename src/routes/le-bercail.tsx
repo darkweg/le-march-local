@@ -62,10 +62,17 @@ function Boutique() {
             <p className="mt-4 text-base sm:text-lg text-muted-foreground max-w-md">
               Ndolé, Achu, Poisson Braisé. Recettes de famille, ingrédients du marché Mokolo, livrés chez vous en 45 minutes.
             </p>
+            <div className="mt-4"><DoubleRating rating={4.9} reviews={312} /></div>
             <div className="mt-6 flex flex-wrap gap-3">
               <a href="#menu" className="px-5 py-3 rounded-full bg-primary text-primary-foreground text-sm font-medium hover:opacity-90">
                 Voir le menu
               </a>
+              <button
+                onClick={() => setGroupOpen(true)}
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-mustard text-foreground text-sm font-semibold hover:opacity-90"
+              >
+                <Users className="size-4" /> Créer un Panier de Groupe (Bureau / Famille)
+              </button>
               <div className="inline-flex items-center gap-2 px-4 py-3 rounded-full border border-border text-sm">
                 <MapPin className="size-4 text-clay" /> Bastos · Bonamoussadi · Nlongkak
               </div>
