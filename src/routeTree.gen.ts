@@ -13,6 +13,7 @@ import { Route as TablesRouteImport } from './routes/tables'
 import { Route as StaffRouteImport } from './routes/staff'
 import { Route as ServeurRouteImport } from './routes/serveur'
 import { Route as OnboardingRouteImport } from './routes/onboarding'
+import { Route as MarketingRouteImport } from './routes/marketing'
 import { Route as MargesRouteImport } from './routes/marges'
 import { Route as MakerRouteImport } from './routes/maker'
 import { Route as LivreurRouteImport } from './routes/livreur'
@@ -41,6 +42,11 @@ const ServeurRoute = ServeurRouteImport.update({
 const OnboardingRoute = OnboardingRouteImport.update({
   id: '/onboarding',
   path: '/onboarding',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MarketingRoute = MarketingRouteImport.update({
+  id: '/marketing',
+  path: '/marketing',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MargesRoute = MargesRouteImport.update({
@@ -98,6 +104,7 @@ export interface FileRoutesByFullPath {
   '/livreur': typeof LivreurRoute
   '/maker': typeof MakerRoute
   '/marges': typeof MargesRoute
+  '/marketing': typeof MarketingRoute
   '/onboarding': typeof OnboardingRoute
   '/serveur': typeof ServeurRoute
   '/staff': typeof StaffRoute
@@ -113,6 +120,7 @@ export interface FileRoutesByTo {
   '/livreur': typeof LivreurRoute
   '/maker': typeof MakerRoute
   '/marges': typeof MargesRoute
+  '/marketing': typeof MarketingRoute
   '/onboarding': typeof OnboardingRoute
   '/serveur': typeof ServeurRoute
   '/staff': typeof StaffRoute
@@ -129,6 +137,7 @@ export interface FileRoutesById {
   '/livreur': typeof LivreurRoute
   '/maker': typeof MakerRoute
   '/marges': typeof MargesRoute
+  '/marketing': typeof MarketingRoute
   '/onboarding': typeof OnboardingRoute
   '/serveur': typeof ServeurRoute
   '/staff': typeof StaffRoute
@@ -146,6 +155,7 @@ export interface FileRouteTypes {
     | '/livreur'
     | '/maker'
     | '/marges'
+    | '/marketing'
     | '/onboarding'
     | '/serveur'
     | '/staff'
@@ -161,6 +171,7 @@ export interface FileRouteTypes {
     | '/livreur'
     | '/maker'
     | '/marges'
+    | '/marketing'
     | '/onboarding'
     | '/serveur'
     | '/staff'
@@ -176,6 +187,7 @@ export interface FileRouteTypes {
     | '/livreur'
     | '/maker'
     | '/marges'
+    | '/marketing'
     | '/onboarding'
     | '/serveur'
     | '/staff'
@@ -192,6 +204,7 @@ export interface RootRouteChildren {
   LivreurRoute: typeof LivreurRoute
   MakerRoute: typeof MakerRoute
   MargesRoute: typeof MargesRoute
+  MarketingRoute: typeof MarketingRoute
   OnboardingRoute: typeof OnboardingRoute
   ServeurRoute: typeof ServeurRoute
   StaffRoute: typeof StaffRoute
@@ -227,6 +240,13 @@ declare module '@tanstack/react-router' {
       path: '/onboarding'
       fullPath: '/onboarding'
       preLoaderRoute: typeof OnboardingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/marketing': {
+      id: '/marketing'
+      path: '/marketing'
+      fullPath: '/marketing'
+      preLoaderRoute: typeof MarketingRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/marges': {
@@ -304,6 +324,7 @@ const rootRouteChildren: RootRouteChildren = {
   LivreurRoute: LivreurRoute,
   MakerRoute: MakerRoute,
   MargesRoute: MargesRoute,
+  MarketingRoute: MarketingRoute,
   OnboardingRoute: OnboardingRoute,
   ServeurRoute: ServeurRoute,
   StaffRoute: StaffRoute,
@@ -313,3 +334,13 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}
