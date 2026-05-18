@@ -1,9 +1,14 @@
 import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/SiteHeader";
-import { dishes, fmtXAF } from "@/lib/data";
-import { Flame, MapPin, Plus, Minus, Smartphone } from "lucide-react";
+import { dishes } from "@/lib/data";
+import { Flame, MapPin, Plus, Minus, Smartphone, Users } from "lucide-react";
 import heroImg from "@/assets/hero-ndole.jpg";
+import { Price } from "@/lib/currency";
+import { DoubleRating } from "@/components/RatingBadges";
+import { GroupCartModal } from "@/components/GroupCartModal";
+import { SmartCombo } from "@/components/SmartCombo";
+import { ReviewModal } from "@/components/ReviewModal";
 
 export const Route = createFileRoute("/le-bercail")({
   head: () => ({
@@ -20,6 +25,9 @@ export const Route = createFileRoute("/le-bercail")({
 function Boutique() {
   const [cart, setCart] = useState<Record<string, number>>({});
   const [checkout, setCheckout] = useState(false);
+  const [groupOpen, setGroupOpen] = useState(false);
+  const [reviewOpen, setReviewOpen] = useState(false);
+  const [orderState, setOrderState] = useState<"idle" | "delivered">("idle");
 
   const total = Object.entries(cart).reduce((s, [id, q]) => {
     const d = dishes.find((x) => x.id === id);
