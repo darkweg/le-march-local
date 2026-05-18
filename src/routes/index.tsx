@@ -5,7 +5,7 @@ import {
 } from "@/components/ui/accordion";
 import {
   Store, Truck, UtensilsCrossed, ChefHat, PackageSearch, Bike,
-  ArrowRight, Sparkles, MapPin, Search, Leaf, Globe2, Trophy, Flame,
+  ArrowRight, Sparkles, MapPin, Search, Leaf, Globe2, Trophy,
 } from "lucide-react";
 import heroImg from "@/assets/hero-ndole.jpg";
 import { CurrencySwitcher } from "@/components/CurrencySwitcher";
@@ -300,7 +300,7 @@ function DiscoverySection({
                   <h3 className="font-display text-lg leading-tight">{r.nom}</h3>
                   <div className="text-[11px] text-muted-foreground">{r.cuisine} · {r.zone}</div>
                 </div>
-                <span className="text-xs text-muted-foreground font-semibold">{"FCFA".repeat(1).split("").map(() => "").join("")}{Array.from({length: r.priceTier}).map(() => "₣").join("")}</span>
+                <span className="text-xs text-muted-foreground font-semibold">{Array.from({length: r.priceTier}).map(() => "₣").join("")}</span>
               </div>
               <div className="mt-3"><DoubleRating rating={r.rating} reviews={r.reviews} michelin={r.michelin} /></div>
             </div>
