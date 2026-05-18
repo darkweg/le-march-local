@@ -152,7 +152,20 @@ function Boutique() {
         </div>
       </section>
 
-      {/* Checkout */}
+      {/* Smart Combo + Checkout */}
+      <section className="mx-auto max-w-3xl px-4 sm:px-6 pb-6">
+        <SmartCombo />
+      </section>
+
+      {orderState === "delivered" && (
+        <section className="mx-auto max-w-3xl px-4 sm:px-6 pb-4">
+          <div className="rounded-2xl bg-success/15 border border-success/30 p-4 text-sm flex items-center justify-between">
+            <span><strong>Livré ✓</strong> · Comment était votre repas ?</span>
+            <button onClick={() => setReviewOpen(true)} className="text-xs px-3 py-1.5 rounded-full bg-primary text-primary-foreground">Laisser un avis</button>
+          </div>
+        </section>
+      )}
+
       <section className="mx-auto max-w-3xl px-4 sm:px-6 pb-20">
         <div className="bg-card rounded-3xl border border-border p-6 sm:p-8 shadow-sm">
           <div className="flex items-center justify-between">
@@ -216,6 +229,9 @@ function Boutique() {
           <div className="opacity-70">Propulsé par la plateforme MarchéEngine</div>
         </div>
       </footer>
+
+      <GroupCartModal open={groupOpen} onClose={() => setGroupOpen(false)} restoName="Le Bercail" />
+      <ReviewModal open={reviewOpen} onClose={() => setReviewOpen(false)} restoName="Le Bercail" />
     </div>
   );
 }
