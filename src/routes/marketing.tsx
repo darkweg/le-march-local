@@ -27,7 +27,7 @@ function Spark({ data, color }: { data: number[]; color: string }) {
 
 function MetricCard({
   icon: Icon, title, value, delta, data, color,
-}: { icon: typeof Eye; title: string; value: string; delta: string; data: number[]; color: string }) {
+}: { icon: typeof Eye; title: string; value: React.ReactNode; delta: string; data: number[]; color: string }) {
   return (
     <div className="bg-card border border-border rounded-2xl p-5">
       <div className="flex items-center justify-between">
@@ -72,7 +72,7 @@ function MarketingPanel() {
           <MetricCard
             icon={ShoppingBag}
             title="CA additionnel · Recommandations Voisins"
-            value={(() => "")()}
+            value={<Price xaf={2_450_000} showBase={false} />}
             delta="+ 15% ce mois"
             data={trend.map((x) => x * 1.4)}
             color="oklch(0.78 0.15 85)"
