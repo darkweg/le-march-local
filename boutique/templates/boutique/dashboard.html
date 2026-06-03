@@ -1,0 +1,120 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ boutique.name }} — Tableau de bord</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-background text-foreground antialiased flex">
+
+  <!-- Sidebar -->
+  <aside class="w-64 shrink-0 bg-card border-r border-border flex flex-col">
+    <div class="p-4 border-b border-border">
+      <h1 class="font-display text-lg text-primary truncate">{{ boutique.name }}</h1>
+      <p class="text-xs text-muted-foreground">{{ boutique.get_business_type_display }}</p>
+    </div>
+
+    <nav class="flex-1 p-3 space-y-1 overflow-y-auto">
+      {% for agent in boutique.active_agents.all %}
+        {% if agent.agent_role == 'CHEF_KDS' %}
+          <a href="#chef-kds"
+             class="flex items-center gap-3 px-3 py-2 rounded-xl text-sm font-medium
+                    text-foreground/70 hover:text-foreground hover:bg-muted transition">
+            <svg class="size-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2"
+                 viewBox="0 0 24 24">
+              <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+            </svg>
+            <span>Chef</span>
+          </a>
+        {% endif %}
+
+        {% if agent.agent_role == 'SOLO_UI' %}
+          <a href="#solo-split"
+             class="flex items-center gap-3 px-3 py-2 rounded-xl text-sm font-medium
+                    text-foreground/70 hover:text-foreground hover:bg-muted transition">
+            <svg class="size-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2"
+                 viewBox="0 0 24 24">
+              <rect x="2" y="3" width="20" height="18" rx="2"/>
+              <line x1="12" y1="3" x2="12" y2="21"/>
+            </svg>
+            <span>Vue unifiée</span>
+          </a>
+        {% endif %}
+      {% endfor %}
+
+      <hr class="my-3 border-border" />
+
+      <a href="#orders" class="flex items-center gap-3 px-3 py-2 rounded-xl text-sm font-medium
+             text-foreground/70 hover:text-foreground hover:bg-muted transition">
+        <svg class="size-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/>
+          <rect x="9" y="3" width="6" height="4" rx="1"/>
+        </svg>
+        <span>Commandes</span>
+      </a>
+      <a href="#menu" class="flex items-center gap-3 px-3 py-2 rounded-xl text-sm font-medium
+             text-foreground/70 hover:text-foreground hover:bg-muted transition">
+        <svg class="size-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+        <span>Menu</span>
+      </a>
+      <a href="#stats" class="flex items-center gap-3 px-3 py-2 rounded-xl text-sm font-medium
+             text-foreground/70 hover:text-foreground hover:bg-muted transition">
+        <svg class="size-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path d="M18 20V10M12 20V4M6 20v-6"/>
+        </svg>
+        <span>Statistiques</span>
+      </a>
+    </nav>
+
+    <div class="p-3 border-t border-border">
+      <a href="#settings" class="flex items-center gap-3 px-3 py-2 rounded-xl text-sm font-medium
+             text-muted-foreground hover:text-foreground hover:bg-muted transition">
+        <svg class="size-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+        </svg>
+        <span>Paramètres</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main content -->
+  <main class="flex-1 p-6">
+    {% for agent in boutique.active_agents.all %}
+      {% if agent.agent_role == 'CHEF_KDS' %}
+        <section id="chef-kds" class="mb-8">
+          <div class="bg-card border border-border rounded-2xl p-6">
+            <h2 class="font-display text-xl text-primary mb-4">Chef · Dashboard</h2>
+            <p class="text-sm text-muted-foreground">{{ agent.custom_system_instruction }}</p>
+          </div>
+        </section>
+      {% endif %}
+
+      {% if agent.agent_role == 'SOLO_UI' %}
+        <section id="solo-split" class="mb-8">
+          <div class="grid lg:grid-cols-2 gap-6">
+            <div class="bg-card border border-border rounded-2xl p-6">
+              <h2 class="font-display text-lg text-primary mb-3">Cuisine</h2>
+              <p class="text-xs text-muted-foreground">Commandes entrantes, préparation en cours.</p>
+            </div>
+            <div class="bg-card border border-border rounded-2xl p-6">
+              <h2 class="font-display text-lg text-primary mb-3">Caisse & Service</h2>
+              <p class="text-xs text-muted-foreground">Tableau des ventes, suivi des serveurs.</p>
+            </div>
+          </div>
+        </section>
+      {% endif %}
+    {% endfor %}
+
+    <section class="bg-card border border-border rounded-2xl p-6">
+      <h2 class="font-display text-xl text-primary mb-4">Vue d'ensemble</h2>
+      <p class="text-sm text-muted-foreground">Bienvenue sur le tableau de bord de <strong>{{ boutique.name }}</strong>.</p>
+    </section>
+  </main>
+
+</body>
+</html>

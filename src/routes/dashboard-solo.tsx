@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { dishes, fmtXAF } from "@/lib/data";
 import { dishCosts, seedKitchenOrders, type KitchenOrder } from "@/lib/restaurant-data";
 import { useVocab } from "@/lib/profile";
+import { useRequireRole } from "@/lib/require-auth";
 import { ChefHat, Calculator, Timer } from "lucide-react";
 
 export const Route = createFileRoute("/dashboard-solo")({
@@ -12,6 +13,7 @@ export const Route = createFileRoute("/dashboard-solo")({
 });
 
 function SoloDashboard() {
+  useRequireRole("/dashboard-solo");
   const vocab = useVocab();
   const [orders, setOrders] = useState<KitchenOrder[]>(seedKitchenOrders());
   const [, force] = useState(0);
