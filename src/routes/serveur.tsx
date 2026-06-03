@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/SiteHeader";
 import { useState } from "react";
+import { useRequireRole } from "@/lib/require-auth";
 import { dishes, fmtXAF } from "@/lib/data";
 import { seedTables } from "@/lib/restaurant-data";
 import { Send, Minus, Plus, Coffee } from "lucide-react";
@@ -12,6 +13,7 @@ export const Route = createFileRoute("/serveur")({
 });
 
 function WaiterPage() {
+  useRequireRole("/serveur");
   const [table, setTable] = useState(seedTables[0].id);
   const [cart, setCart] = useState<Record<string, number>>({});
   const tableLabel = seedTables.find((t) => t.id === table)?.nom;

@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/SiteHeader";
 import { useState } from "react";
+import { useRequireRole } from "@/lib/require-auth";
 import { seedTables, type RestoTable } from "@/lib/restaurant-data";
 import { MockQR } from "@/components/MockQR";
 import { Plus, Printer, Trash2 } from "lucide-react";
@@ -11,6 +12,7 @@ export const Route = createFileRoute("/tables")({
 });
 
 function TablesPage() {
+  useRequireRole("/tables");
   const [tables, setTables] = useState<RestoTable[]>(seedTables);
   const [name, setName] = useState("");
   const [preview, setPreview] = useState<RestoTable | null>(seedTables[0]);

@@ -1,7 +1,9 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
+import { toast } from "sonner";
 import { setProfile, type EtabType, type EquipeType, type ServiceMode } from "@/lib/profile";
-import { Utensils, Cake, Coffee, Truck, User, Users, MapPin, Bike, Check, ArrowRight, ArrowLeft } from "lucide-react";
+import { api } from "@/lib/api";
+import { Utensils, Cake, Coffee, Truck, User, Users, MapPin, Bike, Check, ArrowRight, ArrowLeft, Loader2 } from "lucide-react";
 
 export const Route = createFileRoute("/onboarding")({
   head: () => ({ meta: [{ title: "Configurons votre AfroBoutique" }] }),
@@ -14,14 +16,35 @@ function Onboarding() {
   const [etab, setEtab] = useState<EtabType | null>(null);
   const [equipe, setEquipe] = useState<EquipeType | null>(null);
   const [service, setService] = useState<ServiceMode | null>(null);
+  const [loading, setLoading] = useState(false);
 
   const next = () => setStep((s) => Math.min(3, s + 1));
   const prev = () => setStep((s) => Math.max(1, s - 1));
 
-  const finish = () => {
+  const finish = async () => {
+    setLoading(true);
     setProfile({ etab: etab!, equipe: equipe!, service: service! });
-    if (equipe === "solo") nav({ to: "/dashboard-solo" });
-    else nav({ to: "/le-bercail" });
+
+    try {
+      const boutique = await api.post<any>("/boutiques/create", {
+        etab,
+        equipe,
+        service,
+        name: "Ma Boutique",
+      });
+
+      localStorage.setItem("last_boutique", JSON.stringify({ id: boutique.boutique_id, name: boutique.boutique_name || "Ma Boutique", neighborhood: "", business_type: etab === "patisserie" ? "PASTRY" : etab === "fastfood" ? "FAST_FOOD" : etab === "traiteur" ? "TRAITEUR" : "RESTAURANT" }));
+      const agents = boutique.provisioned_agents || [];
+      const generatedCount = agents.filter((a: any) => a.generated_output).length;
+      toast.success(
+        `Boutique créée avec ${agents.length} agents · connectez-vous pour accéder au tableau de bord`
+      );
+
+      nav({ to: "/boutique/$id", params: { id: String(boutique.boutique_id) } });
+    } catch (err: any) {
+      toast.error(err.message || "Erreur lors de la création");
+      setLoading(false);
+    }
   };
 
   const canNext = (step === 1 && etab) || (step === 2 && equipe) || (step === 3 && service);
@@ -96,10 +119,11 @@ function Onboarding() {
             ) : (
               <button
                 onClick={finish}
-                disabled={!canNext}
+                disabled={!canNext || loading}
                 className="inline-flex items-center gap-1 px-5 py-2.5 rounded-full bg-primary text-primary-foreground text-sm font-semibold disabled:opacity-40"
               >
-                <Check className="size-4" /> Lancer mon tableau
+                {loading ? <Loader2 className="size-4 animate-spin" /> : <Check className="size-4" />}
+                {loading ? "Génération en cours…" : "Lancer mon tableau"}
               </button>
             )}
           </div>

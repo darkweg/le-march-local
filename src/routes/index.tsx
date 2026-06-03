@@ -1,5 +1,5 @@
-import { useMemo, useState } from "react";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { useEffect, useMemo, useState } from "react";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import {
   Accordion, AccordionContent, AccordionItem, AccordionTrigger,
 } from "@/components/ui/accordion";
@@ -8,12 +8,16 @@ import {
   ArrowRight, Sparkles, MapPin, Search, Leaf, Globe2, Trophy,
 } from "lucide-react";
 import heroImg from "@/assets/hero-ndole.jpg";
+import ndole from "@/assets/hero-ndole.jpg";
 import { CurrencySwitcher } from "@/components/CurrencySwitcher";
 import { Price } from "@/lib/currency";
 import { DoubleRating } from "@/components/RatingBadges";
 import { TikTokFeed } from "@/components/TikTokFeed";
 import { restos, searchIndex, healthyDishes, mondeDishes, topNotes, type Resto } from "@/lib/marketplace";
 import { zonesYaounde } from "@/lib/data";
+import { api } from "@/lib/api";
+import { useAuth } from "@/lib/auth";
+import { HERO_IMAGES } from "@/lib/design";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -25,18 +29,70 @@ export const Route = createFileRoute("/")({
   component: Landing,
 });
 
+type LastBoutique = { id: number; name: string; neighborhood: string; business_type?: string };
+
 function Landing() {
   const [zone, setZone] = useState("Bastos");
   const [priceTier, setPriceTier] = useState<0 | 1 | 2 | 3>(0);
+  const [apiBoutiques, setApiBoutiques] = useState<Resto[]>([]);
+  const [lastBoutique, setLastBoutique] = useState<LastBoutique | null>(null);
+
+  useEffect(() => {
+    const raw = localStorage.getItem("last_boutique");
+    if (raw) {
+      try { setLastBoutique(JSON.parse(raw)); } catch {}
+    }
+    api.get<any[]>("/boutiques/").then((data) => {
+      const mapped: Resto[] = data.map((b) => ({
+        id: String(b.id),
+        nom: b.name,
+        zone: b.neighborhood || "Yaoundé",
+        cuisine: businessTypeToCuisine(b.business_type),
+        image: HERO_IMAGES[b.business_type] || HERO_IMAGES.RESTAURANT,
+        rating: 4.0,
+        reviews: 0,
+        priceTier: 2 as const,
+        createdDaysAgo: Math.floor((Date.now() - new Date(b.created_at).getTime()) / 86400000),
+        href: `/boutique/${b.id}`,
+      }));
+      setApiBoutiques(mapped);
+    }).catch(() => {});
+  }, []);
+
+  const localResto: Resto | null = useMemo(() => {
+    if (!lastBoutique) return null;
+    const bt = lastBoutique.business_type || "RESTAURANT";
+    return {
+      id: `local-${lastBoutique.id}`,
+      nom: lastBoutique.name,
+      zone: lastBoutique.neighborhood || zonesYaounde[0],
+      cuisine: businessTypeToCuisine(bt),
+      image: HERO_IMAGES[bt] || HERO_IMAGES.RESTAURANT,
+      rating: 5.0,
+      reviews: 0,
+      priceTier: 2 as const,
+      createdDaysAgo: 0,
+      tags: ["Nouveau Partenaire", "1ère commande = Livraison Offerte"],
+      href: `/boutique/${lastBoutique.id}`,
+    };
+  }, [lastBoutique]);
+
+  const allRestos = useMemo(() => {
+    const list = [...apiBoutiques, ...restos];
+    if (localResto && !list.some((r) => r.href === localResto.href)) {
+      list.unshift(localResto);
+    }
+    return list;
+  }, [apiBoutiques, localResto]);
 
   // Sort: matching zone first, then by rating
   const sortedRestos = useMemo(() => {
-    return [...restos]
+    return [...allRestos]
       .filter((r) => priceTier === 0 || r.priceTier === priceTier)
       .sort((a, b) => (a.zone === zone ? -1 : 0) - (b.zone === zone ? -1 : 0) || b.rating - a.rating);
-  }, [zone, priceTier]);
+  }, [allRestos, zone, priceTier]);
 
-  const newBoutiques = restos.filter((r) => r.createdDaysAgo <= 14);
+  const newBoutiques = allRestos.filter((r) => r.createdDaysAgo <= 14);
 
   return (
     <div className="min-h-screen bg-background bg-grain">
@@ -54,7 +110,18 @@ function Landing() {
   );
 }
 
+function businessTypeToCuisine(type: string): string {
+  switch (type) {
+    case "RESTAURANT": return "Camerounaise";
+    case "PASTRY": return "Pâtisserie";
+    case "FAST_FOOD": return "Fast Food";
+    case "TRAITEUR": return "Traiteur";
+    default: return "Camerounaise";
+  }
+}
+
 function Header() {
+  const { user } = useAuth();
   return (
     <header className="sticky top-0 z-40 backdrop-blur-md bg-background/80 border-b border-border">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
@@ -66,6 +133,11 @@ function Header() {
           <a href="#discover" className="px-3 py-1.5 rounded-full text-foreground/70 hover:text-foreground">Découvrir</a>
           <a href="#comment" className="px-3 py-1.5 rounded-full text-foreground/70 hover:text-foreground">Comment ça marche</a>
           <Link to="/livreur" className="px-3 py-1.5 rounded-full text-foreground/70 hover:text-foreground">Devenir Livreur</Link>
+          {user?.boutique_id && (
+            <Link to="/boutique/$id" params={{ id: String(user.boutique_id) }} className="px-3 py-1.5 rounded-full text-foreground/70 hover:text-foreground font-semibold text-clay">
+              Ma Boutique
+            </Link>
+          )}
         </nav>
         <div className="flex items-center gap-2">
           <CurrencySwitcher />
@@ -187,6 +259,30 @@ function Hero() {
 
 function CreateBoutiqueCard({ heroImg }: { heroImg: string }) {
   const [done, setDone] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+  const nav = useNavigate();
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setLoading(true);
+    setError("");
+    const form = new FormData(e.currentTarget);
+    const data = {
+      restaurant_name: form.get("restaurant_name") as string,
+      neighborhood: form.get("neighborhood") as string,
+      phone: form.get("phone") as string,
+    };
+    try {
+      const boutique = await api.post<any>("/boutiques/create", data);
+      localStorage.setItem("last_boutique", JSON.stringify({ id: boutique.boutique_id, name: data.restaurant_name, neighborhood: data.neighborhood, business_type: "RESTAURANT" }));
+      nav({ to: "/boutique/$id", params: { id: String(boutique.boutique_id) } });
+    } catch (err: any) {
+      setError(err.message || "Erreur lors de la création");
+      setLoading(false);
+    }
+  };
+
   return (
     <div className="relative">
       <div className="absolute -inset-3 bg-accent/30 rounded-[2rem] -rotate-2" />
@@ -204,11 +300,7 @@ function CreateBoutiqueCard({ heroImg }: { heroImg: string }) {
               <p className="text-muted-foreground mt-1">Notre équipe vous contacte sous 24h.</p>
             </div>
           ) : (
-            <form
-              method="POST" action="/api/boutiques/create"
-              onSubmit={(e) => { e.preventDefault(); setDone(true); }}
-              className="mt-5 grid gap-3"
-            >
+            <form onSubmit={handleSubmit} className="mt-5 grid gap-3">
               <label className="block">
                 <span className="text-xs font-medium">Nom du restaurant *</span>
                 <input name="restaurant_name" required placeholder="Le Bercail" className="mt-1 w-full rounded-xl border border-input bg-background px-4 py-2.5 text-sm" />
@@ -224,8 +316,9 @@ function CreateBoutiqueCard({ heroImg }: { heroImg: string }) {
                 <span className="text-xs font-medium">Téléphone *</span>
                 <input name="phone" required placeholder="+237 6 XX XX XX XX" className="mt-1 w-full rounded-xl border border-input bg-background px-4 py-2.5 text-sm" />
               </label>
-              <button type="submit" className="mt-2 py-3 rounded-full bg-primary text-primary-foreground text-sm font-semibold inline-flex items-center justify-center gap-2">
-                <Store className="size-4" /> Créer ma boutique
+              {error && <p className="text-xs text-destructive">{error}</p>}
+              <button type="submit" disabled={loading} className="mt-2 py-3 rounded-full bg-primary text-primary-foreground text-sm font-semibold inline-flex items-center justify-center gap-2 disabled:opacity-50">
+                {loading ? "Création en cours…" : <><Store className="size-4" /> Créer ma boutique</>}
               </button>
             </form>
           )}
