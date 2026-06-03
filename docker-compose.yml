@@ -1,0 +1,56 @@
+services:
+
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    env_file: .env
+    environment:
+      POSTGRES_DB: afroboutique
+      POSTGRES_USER: afroboutique
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me}
+
+  backend:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.backend
+    restart: unless-stopped
+    depends_on:
+      - db
+    volumes:
+      - static_volume:/app/staticfiles
+      - media_volume:/app/media
+    env_file: .env
+    environment:
+      DATABASE_URL: postgres://afroboutique:${POSTGRES_PASSWORD:-change-me}@db:5432/afroboutique
+      DJANGO_DEBUG: "False"
+
+  frontend:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "80:80"
+    environment:
+      VITE_API_URL: https://api.afroboutique.cm/api
+
+  nginx-backend:
+    image: nginx:stable-alpine
+    restart: unless-stopped
+    depends_on:
+      - backend
+    volumes:
+      - ./docker/nginx/nginx-backend.conf:/etc/nginx/conf.d/default.conf
+      - static_volume:/app/staticfiles:ro
+      - media_volume:/app/media:ro
+    ports:
+      - "8080:80"
+
+volumes:
+  postgres_data:
+  static_volume:
+  media_volume:
