@@ -10,28 +10,46 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as TablesRouteImport } from './routes/tables'
-import { Route as StaffRouteImport } from './routes/staff'
 import { Route as ServeurRouteImport } from './routes/serveur'
+import { Route as ProfilRouteImport } from './routes/profil'
+import { Route as PersonnelRouteImport } from './routes/personnel'
+import { Route as OtpRouteImport } from './routes/otp'
 import { Route as OnboardingRouteImport } from './routes/onboarding'
-import { Route as MarketingRouteImport } from './routes/marketing'
+import { Route as MarkerhubRouteImport } from './routes/markerhub'
 import { Route as MargesRouteImport } from './routes/marges'
-import { Route as MakerRouteImport } from './routes/maker'
+import { Route as LoginRouteImport } from './routes/login'
 import { Route as LivreurRouteImport } from './routes/livreur'
 import { Route as LeBercailRouteImport } from './routes/le-bercail'
+import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
 import { Route as DashboardSoloRouteImport } from './routes/dashboard-solo'
+import { Route as CuisinierRouteImport } from './routes/cuisinier'
 import { Route as CuisineRouteImport } from './routes/cuisine'
+import { Route as ClientDashboardRouteImport } from './routes/client-dashboard'
+import { Route as BoostRouteImport } from './routes/boost'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as MenuTableIdRouteImport } from './routes/menu.$tableId'
+import { Route as BoutiqueIdRouteImport } from './routes/boutique.$id'
+import { Route as BoutiqueIdIndexRouteImport } from './routes/boutique.$id.index'
+import { Route as BoutiqueIdStockRouteImport } from './routes/boutique.$id.stock'
+import { Route as BoutiqueIdServeurRouteImport } from './routes/boutique.$id.serveur'
+import { Route as BoutiqueIdRhRouteImport } from './routes/boutique.$id.rh'
+import { Route as BoutiqueIdRegisterRouteImport } from './routes/boutique.$id.register'
+import { Route as BoutiqueIdMenuRouteImport } from './routes/boutique.$id.menu'
+import { Route as BoutiqueIdLoginRouteImport } from './routes/boutique.$id.login'
+import { Route as BoutiqueIdLivreurRouteImport } from './routes/boutique.$id.livreur'
+import { Route as BoutiqueIdDirecteurRouteImport } from './routes/boutique.$id.directeur'
+import { Route as BoutiqueIdCuisinierRouteImport } from './routes/boutique.$id.cuisinier'
+import { Route as BoutiqueIdCuisineRouteImport } from './routes/boutique.$id.cuisine'
+import { Route as BoutiqueIdClientDashboardRouteImport } from './routes/boutique.$id.client-dashboard'
+import { Route as BoutiqueIdCartRouteImport } from './routes/boutique.$id.cart'
+import { Route as BoutiqueIdBoostRouteImport } from './routes/boutique.$id.boost'
+import { Route as BoutiqueIdBackofficeRouteImport } from './routes/boutique.$id.backoffice'
+import { Route as BoutiqueIdAboutRouteImport } from './routes/boutique.$id.about'
 
 const TablesRoute = TablesRouteImport.update({
   id: '/tables',
   path: '/tables',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const StaffRoute = StaffRouteImport.update({
-  id: '/staff',
-  path: '/staff',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ServeurRoute = ServeurRouteImport.update({
@@ -39,14 +57,29 @@ const ServeurRoute = ServeurRouteImport.update({
   path: '/serveur',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProfilRoute = ProfilRouteImport.update({
+  id: '/profil',
+  path: '/profil',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PersonnelRoute = PersonnelRouteImport.update({
+  id: '/personnel',
+  path: '/personnel',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OtpRoute = OtpRouteImport.update({
+  id: '/otp',
+  path: '/otp',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const OnboardingRoute = OnboardingRouteImport.update({
   id: '/onboarding',
   path: '/onboarding',
   getParentRoute: () => rootRouteImport,
 } as any)
-const MarketingRoute = MarketingRouteImport.update({
-  id: '/marketing',
-  path: '/marketing',
+const MarkerhubRoute = MarkerhubRouteImport.update({
+  id: '/markerhub',
+  path: '/markerhub',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MargesRoute = MargesRouteImport.update({
@@ -54,9 +87,9 @@ const MargesRoute = MargesRouteImport.update({
   path: '/marges',
   getParentRoute: () => rootRouteImport,
 } as any)
-const MakerRoute = MakerRouteImport.update({
-  id: '/maker',
-  path: '/maker',
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LivreurRoute = LivreurRouteImport.update({
@@ -69,14 +102,34 @@ const LeBercailRoute = LeBercailRouteImport.update({
   path: '/le-bercail',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ForgotPasswordRoute = ForgotPasswordRouteImport.update({
+  id: '/forgot-password',
+  path: '/forgot-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DashboardSoloRoute = DashboardSoloRouteImport.update({
   id: '/dashboard-solo',
   path: '/dashboard-solo',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CuisinierRoute = CuisinierRouteImport.update({
+  id: '/cuisinier',
+  path: '/cuisinier',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CuisineRoute = CuisineRouteImport.update({
   id: '/cuisine',
   path: '/cuisine',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ClientDashboardRoute = ClientDashboardRouteImport.update({
+  id: '/client-dashboard',
+  path: '/client-dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BoostRoute = BoostRouteImport.update({
+  id: '/boost',
+  path: '/boost',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminRoute = AdminRouteImport.update({
@@ -94,121 +147,350 @@ const MenuTableIdRoute = MenuTableIdRouteImport.update({
   path: '/menu/$tableId',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BoutiqueIdRoute = BoutiqueIdRouteImport.update({
+  id: '/boutique/$id',
+  path: '/boutique/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BoutiqueIdIndexRoute = BoutiqueIdIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => BoutiqueIdRoute,
+} as any)
+const BoutiqueIdStockRoute = BoutiqueIdStockRouteImport.update({
+  id: '/stock',
+  path: '/stock',
+  getParentRoute: () => BoutiqueIdRoute,
+} as any)
+const BoutiqueIdServeurRoute = BoutiqueIdServeurRouteImport.update({
+  id: '/serveur',
+  path: '/serveur',
+  getParentRoute: () => BoutiqueIdRoute,
+} as any)
+const BoutiqueIdRhRoute = BoutiqueIdRhRouteImport.update({
+  id: '/rh',
+  path: '/rh',
+  getParentRoute: () => BoutiqueIdRoute,
+} as any)
+const BoutiqueIdRegisterRoute = BoutiqueIdRegisterRouteImport.update({
+  id: '/register',
+  path: '/register',
+  getParentRoute: () => BoutiqueIdRoute,
+} as any)
+const BoutiqueIdMenuRoute = BoutiqueIdMenuRouteImport.update({
+  id: '/menu',
+  path: '/menu',
+  getParentRoute: () => BoutiqueIdRoute,
+} as any)
+const BoutiqueIdLoginRoute = BoutiqueIdLoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => BoutiqueIdRoute,
+} as any)
+const BoutiqueIdLivreurRoute = BoutiqueIdLivreurRouteImport.update({
+  id: '/livreur',
+  path: '/livreur',
+  getParentRoute: () => BoutiqueIdRoute,
+} as any)
+const BoutiqueIdDirecteurRoute = BoutiqueIdDirecteurRouteImport.update({
+  id: '/directeur',
+  path: '/directeur',
+  getParentRoute: () => BoutiqueIdRoute,
+} as any)
+const BoutiqueIdCuisinierRoute = BoutiqueIdCuisinierRouteImport.update({
+  id: '/cuisinier',
+  path: '/cuisinier',
+  getParentRoute: () => BoutiqueIdRoute,
+} as any)
+const BoutiqueIdCuisineRoute = BoutiqueIdCuisineRouteImport.update({
+  id: '/cuisine',
+  path: '/cuisine',
+  getParentRoute: () => BoutiqueIdRoute,
+} as any)
+const BoutiqueIdClientDashboardRoute =
+  BoutiqueIdClientDashboardRouteImport.update({
+    id: '/client-dashboard',
+    path: '/client-dashboard',
+    getParentRoute: () => BoutiqueIdRoute,
+  } as any)
+const BoutiqueIdCartRoute = BoutiqueIdCartRouteImport.update({
+  id: '/cart',
+  path: '/cart',
+  getParentRoute: () => BoutiqueIdRoute,
+} as any)
+const BoutiqueIdBoostRoute = BoutiqueIdBoostRouteImport.update({
+  id: '/boost',
+  path: '/boost',
+  getParentRoute: () => BoutiqueIdRoute,
+} as any)
+const BoutiqueIdBackofficeRoute = BoutiqueIdBackofficeRouteImport.update({
+  id: '/backoffice',
+  path: '/backoffice',
+  getParentRoute: () => BoutiqueIdRoute,
+} as any)
+const BoutiqueIdAboutRoute = BoutiqueIdAboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => BoutiqueIdRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
+  '/boost': typeof BoostRoute
+  '/client-dashboard': typeof ClientDashboardRoute
   '/cuisine': typeof CuisineRoute
+  '/cuisinier': typeof CuisinierRoute
   '/dashboard-solo': typeof DashboardSoloRoute
+  '/forgot-password': typeof ForgotPasswordRoute
   '/le-bercail': typeof LeBercailRoute
   '/livreur': typeof LivreurRoute
-  '/maker': typeof MakerRoute
+  '/login': typeof LoginRoute
   '/marges': typeof MargesRoute
-  '/marketing': typeof MarketingRoute
+  '/markerhub': typeof MarkerhubRoute
   '/onboarding': typeof OnboardingRoute
+  '/otp': typeof OtpRoute
+  '/personnel': typeof PersonnelRoute
+  '/profil': typeof ProfilRoute
   '/serveur': typeof ServeurRoute
-  '/staff': typeof StaffRoute
   '/tables': typeof TablesRoute
+  '/boutique/$id': typeof BoutiqueIdRouteWithChildren
   '/menu/$tableId': typeof MenuTableIdRoute
+  '/boutique/$id/about': typeof BoutiqueIdAboutRoute
+  '/boutique/$id/backoffice': typeof BoutiqueIdBackofficeRoute
+  '/boutique/$id/boost': typeof BoutiqueIdBoostRoute
+  '/boutique/$id/cart': typeof BoutiqueIdCartRoute
+  '/boutique/$id/client-dashboard': typeof BoutiqueIdClientDashboardRoute
+  '/boutique/$id/cuisine': typeof BoutiqueIdCuisineRoute
+  '/boutique/$id/cuisinier': typeof BoutiqueIdCuisinierRoute
+  '/boutique/$id/directeur': typeof BoutiqueIdDirecteurRoute
+  '/boutique/$id/livreur': typeof BoutiqueIdLivreurRoute
+  '/boutique/$id/login': typeof BoutiqueIdLoginRoute
+  '/boutique/$id/menu': typeof BoutiqueIdMenuRoute
+  '/boutique/$id/register': typeof BoutiqueIdRegisterRoute
+  '/boutique/$id/rh': typeof BoutiqueIdRhRoute
+  '/boutique/$id/serveur': typeof BoutiqueIdServeurRoute
+  '/boutique/$id/stock': typeof BoutiqueIdStockRoute
+  '/boutique/$id/': typeof BoutiqueIdIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
+  '/boost': typeof BoostRoute
+  '/client-dashboard': typeof ClientDashboardRoute
   '/cuisine': typeof CuisineRoute
+  '/cuisinier': typeof CuisinierRoute
   '/dashboard-solo': typeof DashboardSoloRoute
+  '/forgot-password': typeof ForgotPasswordRoute
   '/le-bercail': typeof LeBercailRoute
   '/livreur': typeof LivreurRoute
-  '/maker': typeof MakerRoute
+  '/login': typeof LoginRoute
   '/marges': typeof MargesRoute
-  '/marketing': typeof MarketingRoute
+  '/markerhub': typeof MarkerhubRoute
   '/onboarding': typeof OnboardingRoute
+  '/otp': typeof OtpRoute
+  '/personnel': typeof PersonnelRoute
+  '/profil': typeof ProfilRoute
   '/serveur': typeof ServeurRoute
-  '/staff': typeof StaffRoute
   '/tables': typeof TablesRoute
   '/menu/$tableId': typeof MenuTableIdRoute
+  '/boutique/$id/about': typeof BoutiqueIdAboutRoute
+  '/boutique/$id/backoffice': typeof BoutiqueIdBackofficeRoute
+  '/boutique/$id/boost': typeof BoutiqueIdBoostRoute
+  '/boutique/$id/cart': typeof BoutiqueIdCartRoute
+  '/boutique/$id/client-dashboard': typeof BoutiqueIdClientDashboardRoute
+  '/boutique/$id/cuisine': typeof BoutiqueIdCuisineRoute
+  '/boutique/$id/cuisinier': typeof BoutiqueIdCuisinierRoute
+  '/boutique/$id/directeur': typeof BoutiqueIdDirecteurRoute
+  '/boutique/$id/livreur': typeof BoutiqueIdLivreurRoute
+  '/boutique/$id/login': typeof BoutiqueIdLoginRoute
+  '/boutique/$id/menu': typeof BoutiqueIdMenuRoute
+  '/boutique/$id/register': typeof BoutiqueIdRegisterRoute
+  '/boutique/$id/rh': typeof BoutiqueIdRhRoute
+  '/boutique/$id/serveur': typeof BoutiqueIdServeurRoute
+  '/boutique/$id/stock': typeof BoutiqueIdStockRoute
+  '/boutique/$id': typeof BoutiqueIdIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
+  '/boost': typeof BoostRoute
+  '/client-dashboard': typeof ClientDashboardRoute
   '/cuisine': typeof CuisineRoute
+  '/cuisinier': typeof CuisinierRoute
   '/dashboard-solo': typeof DashboardSoloRoute
+  '/forgot-password': typeof ForgotPasswordRoute
   '/le-bercail': typeof LeBercailRoute
   '/livreur': typeof LivreurRoute
-  '/maker': typeof MakerRoute
+  '/login': typeof LoginRoute
   '/marges': typeof MargesRoute
-  '/marketing': typeof MarketingRoute
+  '/markerhub': typeof MarkerhubRoute
   '/onboarding': typeof OnboardingRoute
+  '/otp': typeof OtpRoute
+  '/personnel': typeof PersonnelRoute
+  '/profil': typeof ProfilRoute
   '/serveur': typeof ServeurRoute
-  '/staff': typeof StaffRoute
   '/tables': typeof TablesRoute
+  '/boutique/$id': typeof BoutiqueIdRouteWithChildren
   '/menu/$tableId': typeof MenuTableIdRoute
+  '/boutique/$id/about': typeof BoutiqueIdAboutRoute
+  '/boutique/$id/backoffice': typeof BoutiqueIdBackofficeRoute
+  '/boutique/$id/boost': typeof BoutiqueIdBoostRoute
+  '/boutique/$id/cart': typeof BoutiqueIdCartRoute
+  '/boutique/$id/client-dashboard': typeof BoutiqueIdClientDashboardRoute
+  '/boutique/$id/cuisine': typeof BoutiqueIdCuisineRoute
+  '/boutique/$id/cuisinier': typeof BoutiqueIdCuisinierRoute
+  '/boutique/$id/directeur': typeof BoutiqueIdDirecteurRoute
+  '/boutique/$id/livreur': typeof BoutiqueIdLivreurRoute
+  '/boutique/$id/login': typeof BoutiqueIdLoginRoute
+  '/boutique/$id/menu': typeof BoutiqueIdMenuRoute
+  '/boutique/$id/register': typeof BoutiqueIdRegisterRoute
+  '/boutique/$id/rh': typeof BoutiqueIdRhRoute
+  '/boutique/$id/serveur': typeof BoutiqueIdServeurRoute
+  '/boutique/$id/stock': typeof BoutiqueIdStockRoute
+  '/boutique/$id/': typeof BoutiqueIdIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/admin'
+    | '/boost'
+    | '/client-dashboard'
     | '/cuisine'
+    | '/cuisinier'
     | '/dashboard-solo'
+    | '/forgot-password'
     | '/le-bercail'
     | '/livreur'
-    | '/maker'
+    | '/login'
     | '/marges'
-    | '/marketing'
+    | '/markerhub'
     | '/onboarding'
+    | '/otp'
+    | '/personnel'
+    | '/profil'
     | '/serveur'
-    | '/staff'
     | '/tables'
+    | '/boutique/$id'
     | '/menu/$tableId'
+    | '/boutique/$id/about'
+    | '/boutique/$id/backoffice'
+    | '/boutique/$id/boost'
+    | '/boutique/$id/cart'
+    | '/boutique/$id/client-dashboard'
+    | '/boutique/$id/cuisine'
+    | '/boutique/$id/cuisinier'
+    | '/boutique/$id/directeur'
+    | '/boutique/$id/livreur'
+    | '/boutique/$id/login'
+    | '/boutique/$id/menu'
+    | '/boutique/$id/register'
+    | '/boutique/$id/rh'
+    | '/boutique/$id/serveur'
+    | '/boutique/$id/stock'
+    | '/boutique/$id/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/admin'
+    | '/boost'
+    | '/client-dashboard'
     | '/cuisine'
+    | '/cuisinier'
     | '/dashboard-solo'
+    | '/forgot-password'
     | '/le-bercail'
     | '/livreur'
-    | '/maker'
+    | '/login'
     | '/marges'
-    | '/marketing'
+    | '/markerhub'
     | '/onboarding'
+    | '/otp'
+    | '/personnel'
+    | '/profil'
     | '/serveur'
-    | '/staff'
     | '/tables'
     | '/menu/$tableId'
+    | '/boutique/$id/about'
+    | '/boutique/$id/backoffice'
+    | '/boutique/$id/boost'
+    | '/boutique/$id/cart'
+    | '/boutique/$id/client-dashboard'
+    | '/boutique/$id/cuisine'
+    | '/boutique/$id/cuisinier'
+    | '/boutique/$id/directeur'
+    | '/boutique/$id/livreur'
+    | '/boutique/$id/login'
+    | '/boutique/$id/menu'
+    | '/boutique/$id/register'
+    | '/boutique/$id/rh'
+    | '/boutique/$id/serveur'
+    | '/boutique/$id/stock'
+    | '/boutique/$id'
   id:
     | '__root__'
     | '/'
     | '/admin'
+    | '/boost'
+    | '/client-dashboard'
     | '/cuisine'
+    | '/cuisinier'
     | '/dashboard-solo'
+    | '/forgot-password'
     | '/le-bercail'
     | '/livreur'
-    | '/maker'
+    | '/login'
     | '/marges'
-    | '/marketing'
+    | '/markerhub'
     | '/onboarding'
+    | '/otp'
+    | '/personnel'
+    | '/profil'
     | '/serveur'
-    | '/staff'
     | '/tables'
+    | '/boutique/$id'
     | '/menu/$tableId'
+    | '/boutique/$id/about'
+    | '/boutique/$id/backoffice'
+    | '/boutique/$id/boost'
+    | '/boutique/$id/cart'
+    | '/boutique/$id/client-dashboard'
+    | '/boutique/$id/cuisine'
+    | '/boutique/$id/cuisinier'
+    | '/boutique/$id/directeur'
+    | '/boutique/$id/livreur'
+    | '/boutique/$id/login'
+    | '/boutique/$id/menu'
+    | '/boutique/$id/register'
+    | '/boutique/$id/rh'
+    | '/boutique/$id/serveur'
+    | '/boutique/$id/stock'
+    | '/boutique/$id/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AdminRoute: typeof AdminRoute
+  BoostRoute: typeof BoostRoute
+  ClientDashboardRoute: typeof ClientDashboardRoute
   CuisineRoute: typeof CuisineRoute
+  CuisinierRoute: typeof CuisinierRoute
   DashboardSoloRoute: typeof DashboardSoloRoute
+  ForgotPasswordRoute: typeof ForgotPasswordRoute
   LeBercailRoute: typeof LeBercailRoute
   LivreurRoute: typeof LivreurRoute
-  MakerRoute: typeof MakerRoute
+  LoginRoute: typeof LoginRoute
   MargesRoute: typeof MargesRoute
-  MarketingRoute: typeof MarketingRoute
+  MarkerhubRoute: typeof MarkerhubRoute
   OnboardingRoute: typeof OnboardingRoute
+  OtpRoute: typeof OtpRoute
+  PersonnelRoute: typeof PersonnelRoute
+  ProfilRoute: typeof ProfilRoute
   ServeurRoute: typeof ServeurRoute
-  StaffRoute: typeof StaffRoute
   TablesRoute: typeof TablesRoute
+  BoutiqueIdRoute: typeof BoutiqueIdRouteWithChildren
   MenuTableIdRoute: typeof MenuTableIdRoute
 }
 
@@ -221,18 +503,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TablesRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/staff': {
-      id: '/staff'
-      path: '/staff'
-      fullPath: '/staff'
-      preLoaderRoute: typeof StaffRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/serveur': {
       id: '/serveur'
       path: '/serveur'
       fullPath: '/serveur'
       preLoaderRoute: typeof ServeurRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/profil': {
+      id: '/profil'
+      path: '/profil'
+      fullPath: '/profil'
+      preLoaderRoute: typeof ProfilRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/personnel': {
+      id: '/personnel'
+      path: '/personnel'
+      fullPath: '/personnel'
+      preLoaderRoute: typeof PersonnelRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/otp': {
+      id: '/otp'
+      path: '/otp'
+      fullPath: '/otp'
+      preLoaderRoute: typeof OtpRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/onboarding': {
@@ -242,11 +538,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof OnboardingRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/marketing': {
-      id: '/marketing'
-      path: '/marketing'
-      fullPath: '/marketing'
-      preLoaderRoute: typeof MarketingRouteImport
+    '/markerhub': {
+      id: '/markerhub'
+      path: '/markerhub'
+      fullPath: '/markerhub'
+      preLoaderRoute: typeof MarkerhubRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/marges': {
@@ -256,11 +552,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MargesRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/maker': {
-      id: '/maker'
-      path: '/maker'
-      fullPath: '/maker'
-      preLoaderRoute: typeof MakerRouteImport
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/livreur': {
@@ -277,6 +573,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LeBercailRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/forgot-password': {
+      id: '/forgot-password'
+      path: '/forgot-password'
+      fullPath: '/forgot-password'
+      preLoaderRoute: typeof ForgotPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/dashboard-solo': {
       id: '/dashboard-solo'
       path: '/dashboard-solo'
@@ -284,11 +587,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardSoloRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/cuisinier': {
+      id: '/cuisinier'
+      path: '/cuisinier'
+      fullPath: '/cuisinier'
+      preLoaderRoute: typeof CuisinierRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/cuisine': {
       id: '/cuisine'
       path: '/cuisine'
       fullPath: '/cuisine'
       preLoaderRoute: typeof CuisineRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/client-dashboard': {
+      id: '/client-dashboard'
+      path: '/client-dashboard'
+      fullPath: '/client-dashboard'
+      preLoaderRoute: typeof ClientDashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/boost': {
+      id: '/boost'
+      path: '/boost'
+      fullPath: '/boost'
+      preLoaderRoute: typeof BoostRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin': {
@@ -312,25 +636,203 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MenuTableIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/boutique/$id': {
+      id: '/boutique/$id'
+      path: '/boutique/$id'
+      fullPath: '/boutique/$id'
+      preLoaderRoute: typeof BoutiqueIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/boutique/$id/': {
+      id: '/boutique/$id/'
+      path: '/'
+      fullPath: '/boutique/$id/'
+      preLoaderRoute: typeof BoutiqueIdIndexRouteImport
+      parentRoute: typeof BoutiqueIdRoute
+    }
+    '/boutique/$id/stock': {
+      id: '/boutique/$id/stock'
+      path: '/stock'
+      fullPath: '/boutique/$id/stock'
+      preLoaderRoute: typeof BoutiqueIdStockRouteImport
+      parentRoute: typeof BoutiqueIdRoute
+    }
+    '/boutique/$id/serveur': {
+      id: '/boutique/$id/serveur'
+      path: '/serveur'
+      fullPath: '/boutique/$id/serveur'
+      preLoaderRoute: typeof BoutiqueIdServeurRouteImport
+      parentRoute: typeof BoutiqueIdRoute
+    }
+    '/boutique/$id/rh': {
+      id: '/boutique/$id/rh'
+      path: '/rh'
+      fullPath: '/boutique/$id/rh'
+      preLoaderRoute: typeof BoutiqueIdRhRouteImport
+      parentRoute: typeof BoutiqueIdRoute
+    }
+    '/boutique/$id/register': {
+      id: '/boutique/$id/register'
+      path: '/register'
+      fullPath: '/boutique/$id/register'
+      preLoaderRoute: typeof BoutiqueIdRegisterRouteImport
+      parentRoute: typeof BoutiqueIdRoute
+    }
+    '/boutique/$id/menu': {
+      id: '/boutique/$id/menu'
+      path: '/menu'
+      fullPath: '/boutique/$id/menu'
+      preLoaderRoute: typeof BoutiqueIdMenuRouteImport
+      parentRoute: typeof BoutiqueIdRoute
+    }
+    '/boutique/$id/login': {
+      id: '/boutique/$id/login'
+      path: '/login'
+      fullPath: '/boutique/$id/login'
+      preLoaderRoute: typeof BoutiqueIdLoginRouteImport
+      parentRoute: typeof BoutiqueIdRoute
+    }
+    '/boutique/$id/livreur': {
+      id: '/boutique/$id/livreur'
+      path: '/livreur'
+      fullPath: '/boutique/$id/livreur'
+      preLoaderRoute: typeof BoutiqueIdLivreurRouteImport
+      parentRoute: typeof BoutiqueIdRoute
+    }
+    '/boutique/$id/directeur': {
+      id: '/boutique/$id/directeur'
+      path: '/directeur'
+      fullPath: '/boutique/$id/directeur'
+      preLoaderRoute: typeof BoutiqueIdDirecteurRouteImport
+      parentRoute: typeof BoutiqueIdRoute
+    }
+    '/boutique/$id/cuisinier': {
+      id: '/boutique/$id/cuisinier'
+      path: '/cuisinier'
+      fullPath: '/boutique/$id/cuisinier'
+      preLoaderRoute: typeof BoutiqueIdCuisinierRouteImport
+      parentRoute: typeof BoutiqueIdRoute
+    }
+    '/boutique/$id/cuisine': {
+      id: '/boutique/$id/cuisine'
+      path: '/cuisine'
+      fullPath: '/boutique/$id/cuisine'
+      preLoaderRoute: typeof BoutiqueIdCuisineRouteImport
+      parentRoute: typeof BoutiqueIdRoute
+    }
+    '/boutique/$id/client-dashboard': {
+      id: '/boutique/$id/client-dashboard'
+      path: '/client-dashboard'
+      fullPath: '/boutique/$id/client-dashboard'
+      preLoaderRoute: typeof BoutiqueIdClientDashboardRouteImport
+      parentRoute: typeof BoutiqueIdRoute
+    }
+    '/boutique/$id/cart': {
+      id: '/boutique/$id/cart'
+      path: '/cart'
+      fullPath: '/boutique/$id/cart'
+      preLoaderRoute: typeof BoutiqueIdCartRouteImport
+      parentRoute: typeof BoutiqueIdRoute
+    }
+    '/boutique/$id/boost': {
+      id: '/boutique/$id/boost'
+      path: '/boost'
+      fullPath: '/boutique/$id/boost'
+      preLoaderRoute: typeof BoutiqueIdBoostRouteImport
+      parentRoute: typeof BoutiqueIdRoute
+    }
+    '/boutique/$id/backoffice': {
+      id: '/boutique/$id/backoffice'
+      path: '/backoffice'
+      fullPath: '/boutique/$id/backoffice'
+      preLoaderRoute: typeof BoutiqueIdBackofficeRouteImport
+      parentRoute: typeof BoutiqueIdRoute
+    }
+    '/boutique/$id/about': {
+      id: '/boutique/$id/about'
+      path: '/about'
+      fullPath: '/boutique/$id/about'
+      preLoaderRoute: typeof BoutiqueIdAboutRouteImport
+      parentRoute: typeof BoutiqueIdRoute
+    }
   }
 }
+
+interface BoutiqueIdRouteChildren {
+  BoutiqueIdAboutRoute: typeof BoutiqueIdAboutRoute
+  BoutiqueIdBackofficeRoute: typeof BoutiqueIdBackofficeRoute
+  BoutiqueIdBoostRoute: typeof BoutiqueIdBoostRoute
+  BoutiqueIdCartRoute: typeof BoutiqueIdCartRoute
+  BoutiqueIdClientDashboardRoute: typeof BoutiqueIdClientDashboardRoute
+  BoutiqueIdCuisineRoute: typeof BoutiqueIdCuisineRoute
+  BoutiqueIdCuisinierRoute: typeof BoutiqueIdCuisinierRoute
+  BoutiqueIdDirecteurRoute: typeof BoutiqueIdDirecteurRoute
+  BoutiqueIdLivreurRoute: typeof BoutiqueIdLivreurRoute
+  BoutiqueIdLoginRoute: typeof BoutiqueIdLoginRoute
+  BoutiqueIdMenuRoute: typeof BoutiqueIdMenuRoute
+  BoutiqueIdRegisterRoute: typeof BoutiqueIdRegisterRoute
+  BoutiqueIdRhRoute: typeof BoutiqueIdRhRoute
+  BoutiqueIdServeurRoute: typeof BoutiqueIdServeurRoute
+  BoutiqueIdStockRoute: typeof BoutiqueIdStockRoute
+  BoutiqueIdIndexRoute: typeof BoutiqueIdIndexRoute
+}
+
+const BoutiqueIdRouteChildren: BoutiqueIdRouteChildren = {
+  BoutiqueIdAboutRoute: BoutiqueIdAboutRoute,
+  BoutiqueIdBackofficeRoute: BoutiqueIdBackofficeRoute,
+  BoutiqueIdBoostRoute: BoutiqueIdBoostRoute,
+  BoutiqueIdCartRoute: BoutiqueIdCartRoute,
+  BoutiqueIdClientDashboardRoute: BoutiqueIdClientDashboardRoute,
+  BoutiqueIdCuisineRoute: BoutiqueIdCuisineRoute,
+  BoutiqueIdCuisinierRoute: BoutiqueIdCuisinierRoute,
+  BoutiqueIdDirecteurRoute: BoutiqueIdDirecteurRoute,
+  BoutiqueIdLivreurRoute: BoutiqueIdLivreurRoute,
+  BoutiqueIdLoginRoute: BoutiqueIdLoginRoute,
+  BoutiqueIdMenuRoute: BoutiqueIdMenuRoute,
+  BoutiqueIdRegisterRoute: BoutiqueIdRegisterRoute,
+  BoutiqueIdRhRoute: BoutiqueIdRhRoute,
+  BoutiqueIdServeurRoute: BoutiqueIdServeurRoute,
+  BoutiqueIdStockRoute: BoutiqueIdStockRoute,
+  BoutiqueIdIndexRoute: BoutiqueIdIndexRoute,
+}
+
+const BoutiqueIdRouteWithChildren = BoutiqueIdRoute._addFileChildren(
+  BoutiqueIdRouteChildren,
+)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdminRoute: AdminRoute,
+  BoostRoute: BoostRoute,
+  ClientDashboardRoute: ClientDashboardRoute,
   CuisineRoute: CuisineRoute,
+  CuisinierRoute: CuisinierRoute,
   DashboardSoloRoute: DashboardSoloRoute,
+  ForgotPasswordRoute: ForgotPasswordRoute,
   LeBercailRoute: LeBercailRoute,
   LivreurRoute: LivreurRoute,
-  MakerRoute: MakerRoute,
+  LoginRoute: LoginRoute,
   MargesRoute: MargesRoute,
-  MarketingRoute: MarketingRoute,
+  MarkerhubRoute: MarkerhubRoute,
   OnboardingRoute: OnboardingRoute,
+  OtpRoute: OtpRoute,
+  PersonnelRoute: PersonnelRoute,
+  ProfilRoute: ProfilRoute,
   ServeurRoute: ServeurRoute,
-  StaffRoute: StaffRoute,
   TablesRoute: TablesRoute,
+  BoutiqueIdRoute: BoutiqueIdRouteWithChildren,
   MenuTableIdRoute: MenuTableIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}

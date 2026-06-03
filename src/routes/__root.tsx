@@ -9,6 +9,7 @@ import {
 } from "@tanstack/react-router";
 import { Toaster } from "@/components/ui/sonner";
 import { CurrencyProvider } from "@/lib/currency";
+import { AuthProvider } from "@/lib/auth";
 
 import appCss from "../styles.css?url";
 
@@ -114,10 +115,12 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <CurrencyProvider>
-        <Outlet />
-        <Toaster richColors position="top-right" />
-      </CurrencyProvider>
+      <AuthProvider>
+        <CurrencyProvider>
+          <Outlet />
+          <Toaster richColors position="top-right" />
+        </CurrencyProvider>
+      </AuthProvider>
     </QueryClientProvider>
   );
 }
